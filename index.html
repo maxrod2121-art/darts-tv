@@ -38,7 +38,7 @@ header .i { font-size: 2.7vmin; color: #6B6460; font-weight: 600; margin-left: 2
 #now { flex: 1.15; min-width: 0; background: #9C2A2A; color: #F3EEE7; border-radius: 2.4vmin; padding: 3vmin; display: flex; flex-direction: column; justify-content: space-between; text-align: center; margin-right: 2vmin; }
 #now .who { font-size: 7vmin; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #now .team { font-size: 2.8vmin; font-weight: 700; opacity: .85; }
-#now .big { font-size: 34vmin; line-height: 1; font-weight: 900; letter-spacing: -.04em; }
+#now .big { font-size: 34vmin; font-size: min(34vmin, 22vw); line-height: 1; font-weight: 900; letter-spacing: -.04em; }
 #darts { display: flex; justify-content: center; }
 #darts span { flex: 1; max-width: 22vmin; margin: 0 .8vmin; padding: 1.4vmin 0; border-radius: 1.4vmin; background: rgba(243,238,231,.16); font-size: 4vmin; font-weight: 800; white-space: nowrap; }
 #hint { min-height: 5.6vmin; margin-top: 1.6vmin; font-size: 3.6vmin; font-weight: 700; }
@@ -67,10 +67,10 @@ td { font-size: 5vmin; height: 11.5%; }
 #banner .w { font-size: 13vmin; line-height: 1.2; }
 
 /* --- Téléphone tenu debout --- */
-@media (orientation: portrait) {
+@media (max-aspect-ratio: 1/1) {
   #main { flex-direction: column; }
   #now { flex: none !important; margin: 0 0 2.4vmin; padding: 4vmin; }
-  #now .big { font-size: 38vmin; }
+  #now .big { font-size: 38vmin; font-size: min(38vmin, 24vh); }
   #now .who { font-size: 9vmin; }
   #darts span { font-size: 6vmin; max-width: none; }
   #hint { font-size: 5vmin; min-height: 8vmin; }
@@ -225,7 +225,7 @@ td { font-size: 5vmin; height: 11.5%; }
     var box = $('list'), n = d.rows.length, on = null;
     box.innerHTML = '';
     // Les lignes remplissent la hauteur, puis défilent quand il y a trop de monde
-    var h = Math.max(54, Math.min(150, box.clientHeight / n - innerHeight * .014));
+    var h = Math.max(54, Math.min(150, box.clientWidth * .28, box.clientHeight / n - innerHeight * .014));
     box.style.setProperty('--h', h + 'px');
     d.rows.forEach(function (r, i) {
       var row = make('div', 'row' + (i === d.cur ? ' on' : '')), name = make('div', 'n');
