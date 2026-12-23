@@ -62,6 +62,41 @@ td { font-size: 5vmin; height: 11.5%; }
 .on2 { background: #F7E9E6; color: #9C2A2A; }
 .full { background: #2F6B3A !important; color: #fff; }
 .num { background: #1A1A1A; color: #F3EEE7; width: 11vmin; font-size: 4vmin; }
+
+/* --- Morpion et Killer --- */
+#cells { flex: 1; min-width: 0; min-height: 0; display: flex; flex-wrap: wrap; align-content: space-between; justify-content: space-between; }
+.cell { width: 32.2%; height: 32%; background: #fff; border: .5vmin solid #E5DFD4; border-radius: 2vmin; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.cell .no { font-size: 11vmin; line-height: 1.1; }
+.cell .sy { font-size: 13vmin; line-height: 1.1; font-weight: 800; }
+.cell .mk { font-size: 4vmin; line-height: 1.2; min-height: 1.2em; font-weight: 800; }
+.cell .mk span { margin: 0 .5vmin; }
+.cell .by { font-size: 2.6vmin; color: #6B6460; font-weight: 600; max-width: 94%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cell.won { background: #F1E4DF; border-color: #9C2A2A !important; }
+#lives { flex: 1; min-width: 0; overflow-y: auto; display: flex; flex-wrap: wrap; align-content: stretch; margin: -.6vmin; }
+.life { flex: 1 0 28%; margin: .6vmin; background: #fff; border: .5vmin solid #E5DFD4; border-radius: 2vmin; padding: 2vmin 1vmin; text-align: center; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.life.on { border-color: #9C2A2A; background: #F7E9E6; }
+.life.dead { opacity: .4; }
+.life .no { font-size: 11vmin; line-height: 1.1; }
+.life .a { font-size: 3.6vmin; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.life .h { font-size: 4.4vmin; font-weight: 800; color: #9C2A2A; }
+
+/* --- Correction --- */
+#edit { background: #9C2A2A; color: #F3EEE7; font-size: 2.6vmin; font-weight: 700; border-radius: 99px; padding: 1.1vmin 2.6vmin; margin-left: 1.6vmin; }
+#fix { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(26,18,16,.55); display: flex; align-items: center; justify-content: center; padding: 12px; }
+#sheet { background: #F3EEE7; border-radius: 20px; padding: 20px; width: 100%; max-width: 520px; max-height: 100%; overflow-y: auto; }
+#sheet h2 { font-size: 26px; line-height: 1.25; }
+#sheet p { color: #6B6460; font-size: 16px; line-height: 1.4; margin: 6px 0 14px; }
+#sheet button { display: block; width: 100%; background: #fff; border: 1px solid #E5DFD4; border-radius: 12px; padding: 13px 14px; margin-bottom: 8px; font-size: 17px; font-weight: 700; }
+#sheet .dart { display: flex; justify-content: space-between; text-align: left; }
+#sheet .dart b { color: #9C2A2A; font-weight: 900; }
+#sheet .main { background: #9C2A2A; color: #F3EEE7; border-color: #9C2A2A; }
+#sheet .plain { background: none; border-color: transparent; color: #6B6460; margin: 0; }
+#sheet .bad { color: #B3261E; }
+#sheet .rowb { display: flex; margin: 0 -3px; }
+#sheet .rowb button { flex: 1; width: auto; margin: 0 3px 6px; padding: 13px 0; min-width: 0; }
+#sheet .rowb button.sel { background: #9C2A2A; color: #F3EEE7; border-color: #9C2A2A; }
+#sheet .ok { color: #2F6B3A; font-weight: 700; } #sheet .no { color: #B3261E; font-weight: 700; }
+
 #banner { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #9C2A2A; color: #F3EEE7; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4vmin; }
 #banner .k { font-size: 4vmin; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 #banner .w { font-size: 13vmin; line-height: 1.2; }
@@ -74,6 +109,11 @@ td { font-size: 5vmin; height: 11.5%; }
   #now .who { font-size: 9vmin; }
   #darts span { font-size: 6vmin; max-width: none; }
   #hint { font-size: 5vmin; min-height: 8vmin; }
+  #cells { flex: 1; }
+  .cell .no { font-size: 12vmin; } .cell .sy { font-size: 14vmin; } .cell .mk { font-size: 5vmin; } .cell .by { font-size: 3.4vmin; }
+  .life .no { font-size: 12vmin; } .life .a { font-size: 4.4vmin; } .life .h { font-size: 5vmin; }
+  .party #now { padding: 3vmin; } .party #now .big { font-size: 20vmin; }
+  header { flex-wrap: wrap; } #edit { font-size: 4vmin; padding: 1.8vmin 4vmin; margin-left: 2vmin; }
   header .t { font-size: 8vmin; } header .i { font-size: 4vmin; } #dot, #quit { font-size: 3.6vmin; }
   .cricket #now .big { font-size: 20vmin; }
   th { font-size: 4vmin; } th div { font-size: 7vmin; } td { font-size: 6vmin; }
@@ -90,7 +130,7 @@ td { font-size: 5vmin; height: 11.5%; }
 <div id="game" class="hide">
   <header>
     <div><span class="t serif" id="title"></span><span class="i" id="info"></span></div>
-    <div><span id="dot"></span><button id="quit">Changer de code</button></div>
+    <div><span id="dot"></span><button id="quit">Changer de code</button><button id="edit" class="hide">Corriger</button></div>
   </header>
   <div id="main">
     <div id="now">
@@ -100,18 +140,22 @@ td { font-size: 5vmin; height: 11.5%; }
     </div>
     <div id="list"></div>
     <div id="cricket" class="hide"></div>
+    <div id="cells" class="hide"></div>
+    <div id="lives" class="hide"></div>
   </div>
 </div>
 <div id="banner" class="hide"><div class="k" id="bk"></div><div class="w serif" id="bw"></div></div>
+<div id="fix" class="hide"><div id="sheet"></div></div>
 <script>
 // Écrit en JavaScript ancien exprès : les navigateurs des télés ont souvent plusieurs années de retard.
-// Cette page lit seulement le score ; elle n'écrit rien en ligne. Tout le texte passe par textContent.
+// Cette page lit le score. Elle n'écrit que des demandes de correction, que le téléphone accepte ou refuse. Tout le texte passe par textContent.
 (function () {
   var DB = 'https://dart-3352f-default-rtdb.europe-west1.firebasedatabase.app';
   var test = /[?&]db=([^&#]+)/.exec(location.search);
   if (test && location.hostname === 'localhost') DB = decodeURIComponent(test[1]);
   var TARGETS = [20, 19, 18, 17, 16, 15, 'Bull'], MARKS = ['', '╱', '✕', '●'];
   var typed = '', code = null, source = null, poll = null, wait = null, last = '', data = null;
+  var asking = null, askTimer = null;
   function $(id) { return document.getElementById(id); }
   function text(el, t) { t = t == null ? '' : String(t); if (el.textContent !== t) el.textContent = t; }
   function show(id, yes) { $(id).className = yes ? $(id).className.replace(/ ?hide/g, '') : $(id).className.replace(/ ?hide/g, '') + ' hide'; }
@@ -135,6 +179,7 @@ td { font-size: 5vmin; height: 11.5%; }
     b.onclick = function () { press(k); }; $('keys').appendChild(b);
   });
   document.addEventListener('keydown', function (e) {
+    if (e.keyCode === 27) closeFix();
     if (code) return;
     var n = e.keyCode;
     if (n >= 48 && n <= 57) press(String(n - 48));
@@ -159,7 +204,7 @@ td { font-size: 5vmin; height: 11.5%; }
     wait = setTimeout(function () { if (!data) close('Aucune partie avec le code ' + c + '. Vérifie que le téléphone affiche « En direct ».'); }, 8000);
   }
   function close(message) {
-    stop(); store(null); code = null; typed = ''; drawDigits(); text($('msg'), message);
+    closeFix(); stop(); store(null); code = null; typed = ''; drawDigits(); text($('msg'), message);
     if (location.hash) location.hash = '';
     show('banner', false); show('game', false); show('join', true);
   }
@@ -198,10 +243,14 @@ td { font-size: 5vmin; height: 11.5%; }
     var s = JSON.stringify(d); if (s === last) return;
     last = s; data = d; clearTimeout(wait); store(code);
     show('join', false); show('game', true); draw(d);
+    if (asking && d.ack && d.ack.id === asking) answered(d.ack.error);
+    else if (!d.fix) closeFix();
+    else if ($('sheet').getAttribute('data-step') === 'list') chooseDart();
   }
 
   function draw(d) {
     var rows = d.rows, me = rows[d.cur] || rows[0], darts = d.darts || [], cricket = !!me.marks, i;
+    var cells = d.cells, lives = me.lives != null, party = !!cells || lives;
     text($('title'), d.title); text($('info'), d.info);
     text($('who'), d.who); text($('team'), me.team ? me.team + ' · ' + me.name : me.sub);
     text($('big'), me.score);
@@ -211,11 +260,14 @@ td { font-size: 5vmin; height: 11.5%; }
     if (d.finish) {
       hint.appendChild(document.createTextNode('Pour finir'));
       d.finish.forEach(function (f) { hint.appendChild(make('b', '', f)); });
-    } else if (darts.length && !cricket && d.mode !== 'aroundtheclock') text(hint, 'Volée : ' + d.turn);
-    $('main').className = cricket ? 'cricket' : '';
-    $('now').style.flex = cricket ? '.5' : '';
-    show('list', !cricket); show('cricket', cricket);
-    if (cricket) drawCricket(d); else drawList(d);
+    } else if (d.news) text(hint, d.news);
+    else if (darts.length && !cricket && !party && d.mode !== 'aroundtheclock') text(hint, 'Volée : ' + d.turn);
+    $('main').className = cricket ? 'cricket' : party ? 'party' : '';
+    $('now').style.flex = cricket ? '.5' : party ? '.8' : '';
+    $('big').style.color = '';
+    show('list', !cricket && !party); show('cricket', cricket); show('cells', !!cells); show('lives', lives);
+    show('edit', !!d.fix && !d.winner);
+    if (cricket) drawCricket(d); else if (cells) drawCells(d); else if (lives) drawLives(d); else drawList(d);
     var won = d.winner || d.legWon;
     show('banner', !!won);
     text($('bk'), d.winner ? 'Victoire' : 'Manche gagnée'); text($('bw'), won);
@@ -237,6 +289,100 @@ td { font-size: 5vmin; height: 11.5%; }
     });
     if (on) box.scrollTop = on.offsetTop - box.offsetTop - box.clientHeight / 2 + h / 2;
   }
+
+  function drawCells(d) {
+    var box = $('cells'); box.innerHTML = '';
+    d.cells.forEach(function (k) {
+      var owner = k.o != null ? d.rows[k.o] : null, cell = make('div', 'cell' + (k.won ? ' won' : ''));
+      if (owner) {
+        var symbol = make('div', 'sy', owner.score); symbol.style.color = cell.style.borderColor = owner.color;
+        cell.appendChild(symbol); cell.appendChild(make('div', 'by', k.n + ' · ' + owner.name));
+      } else {
+        var marks = make('div', 'mk');
+        (k.m || []).forEach(function (x) {
+          var r = d.rows[x.r], s = make('span', '', new Array(x.c + 1).join(r.score)); s.style.color = r.color; marks.appendChild(s);
+        });
+        cell.appendChild(make('div', 'no serif', k.n)); cell.appendChild(marks);
+      }
+      box.appendChild(cell);
+    });
+  }
+
+  function drawLives(d) {
+    var box = $('lives'); box.innerHTML = '';
+    d.rows.forEach(function (r, i) {
+      var t = make('div', 'life' + (i === d.cur ? ' on' : '') + (r.lives ? '' : ' dead'));
+      t.appendChild(make('div', 'no serif', r.score)); t.appendChild(make('div', 'a', r.name));
+      t.appendChild(make('div', 'h', !r.lives ? 'Éliminé' : r.lives <= 5 ? new Array(r.lives + 1).join('♥') : '♥ × ' + r.lives));
+      box.appendChild(t);
+    });
+  }
+
+  // --- Correction : choisir une fléchette, puis son vrai score ---
+  function sheet(step, title, message, cls) {
+    var s = $('sheet'); s.innerHTML = ''; s.setAttribute('data-step', step);
+    s.appendChild(make('h2', 'serif', title));
+    if (message) s.appendChild(make('p', cls || '', message));
+    show('fix', true);
+    return s;
+  }
+  function button(parent, cls, label, action) {
+    var b = make('button', cls, label); b.onclick = action; parent.appendChild(b); return b;
+  }
+  function closeFix() { clearTimeout(askTimer); asking = null; $('sheet').setAttribute('data-step', ''); show('fix', false); }
+  function chooseDart() {
+    var log = (data.log || []).slice().reverse();
+    var s = sheet('list', 'Quelle fléchette corriger ?', log.length ? 'La plus récente est en haut.' : 'Aucune fléchette à corriger pour le moment.');
+    log.forEach(function (e) {
+      var b = button(s, 'dart', '', function () { chooseScore(e); });
+      b.appendChild(make('span', '', e.w)); b.appendChild(make('b', '', e.d));
+    });
+    button(s, 'main', 'Ajouter une fléchette oubliée', function () { chooseScore(null); });
+    button(s, 'plain', 'Fermer', closeFix);
+  }
+  function chooseScore(e) {
+    var s = sheet('score', e ? e.w + ' : ' + e.d : 'Fléchette oubliée de ' + data.who, e ? 'Quel est le vrai score ?' : 'Elle sera comptée pour le joueur en cours.');
+    var times = 1, kinds = [], row = make('div', 'rowb');
+    ['Simple', 'Double', 'Triple'].forEach(function (name, i) {
+      kinds.push(button(row, i ? '' : 'sel', name, function () {
+        times = i + 1;
+        kinds.forEach(function (b, j) { b.className = j === i ? 'sel' : ''; });
+      }));
+    });
+    s.appendChild(row);
+    function send(sector, m) { ask({ k: e ? e.k : undefined, s: sector, m: m }); }
+    for (var n = 1; n <= 20; n++) {
+      if (n % 5 === 1) { row = make('div', 'rowb'); s.appendChild(row); }
+      (function (sector) { button(row, '', sector, function () { send(sector, times); }); })(n);
+    }
+    row = make('div', 'rowb'); s.appendChild(row);
+    button(row, '', 'Bull 25', function () { send(25, 1); });
+    button(row, '', 'Bull 50', function () { send(25, 2); });
+    button(row, '', 'Raté', function () { send(0, 1); });
+    if (e) button(s, 'bad', 'Il n’y avait pas de fléchette', function () { ask({ k: e.k }); });
+    button(s, 'plain', 'Retour', chooseDart);
+  }
+  function ask(fix) {
+    var id = asking = 'f' + new Date().getTime().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+    fix.id = id;
+    sheet('wait', 'Correction envoyée…', 'Le téléphone recalcule le score.');
+    clearTimeout(askTimer);
+    askTimer = setTimeout(function () { if (asking === id) answered('Le téléphone ne répond pas. Vérifie que la partie est ouverte dessus, puis regarde si le score a changé avant de recommencer.'); }, 12000);
+    var x = new XMLHttpRequest();
+    x.open('PUT', DB + '/rooms/' + code + '/fix.json');
+    x.onload = function () { if (asking === id && x.status !== 200) answered('La correction n’a pas pu être envoyée.'); };
+    x.onerror = function () { if (asking === id) answered('Pas de connexion internet.'); };
+    x.send(JSON.stringify(fix));
+  }
+  function answered(error) {
+    clearTimeout(askTimer); asking = null;
+    var s = sheet('done', error ? 'Pas corrigé' : 'Score corrigé', error || 'Le nouveau score est affiché.', error ? 'no' : 'ok');
+    if (error) button(s, 'main', 'Réessayer', chooseDart);
+    button(s, error ? 'plain' : 'main', 'Fermer', closeFix);
+    if (!error) askTimer = setTimeout(closeFix, 2500);
+  }
+  $('edit').onclick = chooseDart;
+  $('fix').onclick = function (e) { if (e.target === $('fix')) closeFix(); };
 
   function drawCricket(d) {
     var box = $('cricket'), table = make('table'), head = make('tr'), on = null;
