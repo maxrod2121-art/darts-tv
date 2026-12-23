@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>9-Darter en direct</title>
+<link rel="icon" href="favicon.png">
+<style>
+@font-face { font-family: Playfair; src: url(playfair.ttf); font-display: swap; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: #F3EEE7; color: #1A1A1A; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; overflow: hidden; }
+.serif { font-family: Playfair, Georgia, serif; font-weight: 600; font-variant-numeric: lining-nums; font-feature-settings: "lnum"; }
+.hide { display: none !important; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button:focus { outline: 4px solid #1A1A1A; outline-offset: 2px; }
+
+/* --- Saisie du code --- */
+#join { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+#join h1 { font-size: 40px; font-size: clamp(30px, 6vmin, 72px); }
+#join p { color: #6B6460; font-size: 18px; font-size: clamp(16px, 2.6vmin, 30px); margin: 10px 0 22px; max-width: 28em; }
+#digits { display: flex; justify-content: center; margin-bottom: 22px; }
+#digits span { width: 11vmin; height: 14vmin; max-width: 96px; max-height: 122px; line-height: 14vmin; margin: 0 5px; border-radius: 12px; background: #fff; border: 2px solid #E5DFD4; font-size: 8vmin; font-weight: 800; color: #9C2A2A; }
+#digits span.next { border-color: #9C2A2A; }
+#keys { width: 62vmin; max-width: 420px; }
+#keys button { float: left; width: 31.3%; margin: 1%; padding: 2.6vmin 0; border-radius: 12px; background: #fff; border: 1px solid #E5DFD4; font-size: 26px; font-weight: 700; }
+
+/* --- Partie --- */
+#game { height: 100%; display: flex; flex-direction: column; padding: 2vmin; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 0 .5vmin 1.6vmin; }
+header .t { font-size: 5vmin; line-height: 1.2; }
+header .i { font-size: 2.7vmin; color: #6B6460; font-weight: 600; margin-left: 2vmin; }
+#dot { font-size: 2.2vmin; color: #2F6B3A; font-weight: 700; }
+#dot.off { color: #96650A; }
+#quit { background: none; font-size: 2.2vmin; color: #6B6460; padding: 1vmin; margin-left: 1vmin; text-decoration: underline; }
+#main { flex: 1; min-height: 0; display: flex; }
+#now { flex: 1.15; min-width: 0; background: #9C2A2A; color: #F3EEE7; border-radius: 2.4vmin; padding: 3vmin; display: flex; flex-direction: column; justify-content: space-between; text-align: center; margin-right: 2vmin; }
+#now .who { font-size: 7vmin; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#now .team { font-size: 2.8vmin; font-weight: 700; opacity: .85; }
+#now .big { font-size: 34vmin; line-height: 1; font-weight: 900; letter-spacing: -.04em; }
+#darts { display: flex; justify-content: center; }
+#darts span { flex: 1; max-width: 22vmin; margin: 0 .8vmin; padding: 1.4vmin 0; border-radius: 1.4vmin; background: rgba(243,238,231,.16); font-size: 4vmin; font-weight: 800; white-space: nowrap; }
+#hint { min-height: 5.6vmin; margin-top: 1.6vmin; font-size: 3.6vmin; font-weight: 700; }
+#hint b { background: #F3EEE7; color: #2F6B3A; border-radius: 1vmin; padding: .3vmin 1.6vmin; margin-left: 1vmin; }
+#list { flex: 1; min-width: 0; overflow-y: auto; }
+.row { display: flex; align-items: center; background: #fff; border: .4vmin solid #E5DFD4; border-left-width: 1.4vmin; border-radius: 1.6vmin; padding: 0 2vmin; margin-bottom: 1.2vmin; height: var(--h); }
+.row.on { background: #F7E9E6; }
+.row .n { flex: 1; min-width: 0; }
+.row .n div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .a { font-size: calc(var(--h) * .3); font-weight: 700; line-height: 1.3; }
+.row .b { font-size: calc(var(--h) * .165); color: #6B6460; }
+.row .s { font-size: calc(var(--h) * .56); font-weight: 900; margin-left: 2vmin; }
+
+/* --- Cricket --- */
+#cricket { flex: 1; min-width: 0; overflow: auto; background: #fff; border-radius: 2vmin; }
+table { width: 100%; height: 100%; border-collapse: collapse; text-align: center; table-layout: fixed; }
+td, th { border-bottom: 1px solid #E5DFD4; font-weight: 800; }
+th { font-size: 3vmin; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1vmin .6vmin; }
+th div { font-size: 6vmin; font-weight: 900; line-height: 1.1; }
+td { font-size: 5vmin; height: 11.5%; }
+.on2 { background: #F7E9E6; color: #9C2A2A; }
+.full { background: #2F6B3A !important; color: #fff; }
+.num { background: #1A1A1A; color: #F3EEE7; width: 11vmin; font-size: 4vmin; }
+#banner { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #9C2A2A; color: #F3EEE7; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4vmin; }
+#banner .k { font-size: 4vmin; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+#banner .w { font-size: 13vmin; line-height: 1.2; }
+
+/* --- Téléphone tenu debout --- */
+@media (orientation: portrait) {
+  #main { flex-direction: column; }
+  #now { flex: none !important; margin: 0 0 2.4vmin; padding: 4vmin; }
+  #now .big { font-size: 38vmin; }
+  #now .who { font-size: 9vmin; }
+  #darts span { font-size: 6vmin; max-width: none; }
+  #hint { font-size: 5vmin; min-height: 8vmin; }
+  header .t { font-size: 8vmin; } header .i { font-size: 4vmin; } #dot, #quit { font-size: 3.6vmin; }
+  .cricket #now .big { font-size: 20vmin; }
+  th { font-size: 4vmin; } th div { font-size: 7vmin; } td { font-size: 6vmin; }
+}
+</style>
+</head>
+<body>
+<div id="join">
+  <h1 class="serif">9-Darter en direct</h1>
+  <p id="msg">Tape le code à 6 chiffres affiché sur le téléphone, bouton «&nbsp;télé&nbsp;» de la partie.</p>
+  <div id="digits"></div>
+  <div id="keys"></div>
+</div>
+<div id="game" class="hide">
+  <header>
+    <div><span class="t serif" id="title"></span><span class="i" id="info"></span></div>
+    <div><span id="dot"></span><button id="quit">Changer de code</button></div>
+  </header>
+  <div id="main">
+    <div id="now">
+      <div><div class="who serif" id="who"></div><div class="team" id="team"></div></div>
+      <div class="big" id="big"></div>
+      <div><div id="darts"><span></span><span></span><span></span></div><div id="hint"></div></div>
+    </div>
+    <div id="list"></div>
+    <div id="cricket" class="hide"></div>
+  </div>
+</div>
+<div id="banner" class="hide"><div class="k" id="bk"></div><div class="w serif" id="bw"></div></div>
+<script>
+// Écrit en JavaScript ancien exprès : les navigateurs des télés ont souvent plusieurs années de retard.
+// Cette page lit seulement le score ; elle n'écrit rien en ligne. Tout le texte passe par textContent.
+(function () {
+  var DB = 'https://dart-3352f-default-rtdb.europe-west1.firebasedatabase.app';
+  var test = /[?&]db=([^&#]+)/.exec(location.search);
+  if (test && location.hostname === 'localhost') DB = decodeURIComponent(test[1]);
+  var TARGETS = [20, 19, 18, 17, 16, 15, 'Bull'], MARKS = ['', '╱', '✕', '●'];
+  var typed = '', code = null, source = null, poll = null, wait = null, last = '', data = null;
+  function $(id) { return document.getElementById(id); }
+  function text(el, t) { t = t == null ? '' : String(t); if (el.textContent !== t) el.textContent = t; }
+  function show(id, yes) { $(id).className = yes ? $(id).className.replace(/ ?hide/g, '') : $(id).className.replace(/ ?hide/g, '') + ' hide'; }
+  function make(tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; }
+  function store(v) { try { if (v) localStorage.setItem('code', v); else localStorage.removeItem('code'); } catch (e) {} }
+  function saved() { try { return localStorage.getItem('code'); } catch (e) { return null; } }
+
+  function drawDigits() {
+    var box = $('digits'); box.innerHTML = '';
+    for (var i = 0; i < 6; i++) box.appendChild(make('span', i === typed.length ? 'next' : '', typed.charAt(i)));
+  }
+  function press(k) {
+    if (k === '←') typed = typed.slice(0, -1);
+    else if (k === 'Effacer') typed = '';
+    else if (typed.length < 6) typed += k;
+    drawDigits();
+    if (typed.length === 6) open(typed);
+  }
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Effacer', '0', '←'].forEach(function (k) {
+    var b = make('button', '', k); if (k === 'Effacer') b.style.fontSize = '17px';
+    b.onclick = function () { press(k); }; $('keys').appendChild(b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (code) return;
+    var n = e.keyCode;
+    if (n >= 48 && n <= 57) press(String(n - 48));
+    else if (n >= 96 && n <= 105) press(String(n - 96));
+    else if (n === 8) { press('←'); e.preventDefault(); }
+    else if (n >= 37 && n <= 40) { // flèches de la télécommande
+      var all = [].slice.call($('keys').children), i = all.indexOf(document.activeElement);
+      var j = i < 0 ? 0 : i + (n === 37 ? -1 : n === 39 ? 1 : n === 38 ? -3 : 3);
+      if (all[j]) all[j].focus();
+      e.preventDefault();
+    }
+  });
+
+  function stop() {
+    if (source) source.close();
+    clearInterval(poll); clearTimeout(wait); source = poll = null;
+  }
+  function open(c) {
+    stop(); code = c; last = ''; data = null;
+    text($('msg'), 'Recherche de la partie ' + c + '…');
+    listen();
+    wait = setTimeout(function () { if (!data) close('Aucune partie avec le code ' + c + '. Vérifie que le téléphone affiche « En direct ».'); }, 8000);
+  }
+  function close(message) {
+    stop(); store(null); code = null; typed = ''; drawDigits(); text($('msg'), message);
+    if (location.hash) location.hash = '';
+    show('banner', false); show('game', false); show('join', true);
+  }
+  function url() { return DB + '/rooms/' + code + '/tv.json'; }
+  function online(yes) { $('dot').className = yes ? '' : 'off'; text($('dot'), yes ? '● En direct' : '○ Reconnexion…'); }
+
+  function listen() {
+    if (!window.EventSource) return startPoll();
+    source = new EventSource(url());
+    source.addEventListener('put', function (e) {
+      var m = JSON.parse(e.data); online(true);
+      if (m.path === '/') receive(m.data); else once();
+    });
+    source.addEventListener('patch', once);
+    source.addEventListener('cancel', startPoll);
+    source.onerror = function () { online(false); if (source && source.readyState === 2) startPoll(); };
+  }
+  function startPoll() {
+    if (source) { source.close(); source = null; }
+    if (!poll) { poll = setInterval(once, 2000); once(); }
+  }
+  function once() {
+    var x = new XMLHttpRequest(), asked = code;
+    x.open('GET', url());
+    x.onload = function () {
+      if (asked !== code) return;
+      online(x.status === 200);
+      if (x.status === 200) receive(JSON.parse(x.responseText));
+    };
+    x.onerror = function () { online(false); };
+    x.send();
+  }
+
+  function receive(d) {
+    if (!d || !d.rows) { if (data) close('L’affichage a été arrêté depuis le téléphone.'); return; }
+    var s = JSON.stringify(d); if (s === last) return;
+    last = s; data = d; clearTimeout(wait); store(code);
+    show('join', false); show('game', true); draw(d);
+  }
+
+  function draw(d) {
+    var rows = d.rows, me = rows[d.cur] || rows[0], darts = d.darts || [], cricket = !!me.marks, i;
+    text($('title'), d.title); text($('info'), d.info);
+    text($('who'), d.who); text($('team'), me.team ? me.team + ' · ' + me.name : me.sub);
+    text($('big'), me.score);
+    var spans = $('darts').children;
+    for (i = 0; i < 3; i++) text(spans[i], darts[i] || '–');
+    var hint = $('hint'); hint.innerHTML = '';
+    if (d.finish) {
+      hint.appendChild(document.createTextNode('Pour finir'));
+      d.finish.forEach(function (f) { hint.appendChild(make('b', '', f)); });
+    } else if (darts.length && !cricket && d.mode !== 'aroundtheclock') text(hint, 'Volée : ' + d.turn);
+    $('main').className = cricket ? 'cricket' : '';
+    $('now').style.flex = cricket ? '.5' : '';
+    show('list', !cricket); show('cricket', cricket);
+    if (cricket) drawCricket(d); else drawList(d);
+    var won = d.winner || d.legWon;
+    show('banner', !!won);
+    text($('bk'), d.winner ? 'Victoire' : 'Manche gagnée'); text($('bw'), won);
+  }
+
+  function drawList(d) {
+    var box = $('list'), n = d.rows.length, on = null;
+    box.innerHTML = '';
+    // Les lignes remplissent la hauteur, puis défilent quand il y a trop de monde
+    var h = Math.max(54, Math.min(150, box.clientHeight / n - innerHeight * .014));
+    box.style.setProperty('--h', h + 'px');
+    d.rows.forEach(function (r, i) {
+      var row = make('div', 'row' + (i === d.cur ? ' on' : '')), name = make('div', 'n');
+      row.style.borderLeftColor = r.color;
+      name.appendChild(make('div', 'a', r.name));
+      name.appendChild(make('div', 'b', (r.team ? r.team + ' · ' : '') + r.sub));
+      row.appendChild(name); row.appendChild(make('div', 's', r.score)); box.appendChild(row);
+      if (i === d.cur) on = row;
+    });
+    if (on) box.scrollTop = on.offsetTop - box.offsetTop - box.clientHeight / 2 + h / 2;
+  }
+
+  function drawCricket(d) {
+    var box = $('cricket'), table = make('table'), head = make('tr'), on = null;
+    box.innerHTML = '';
+    table.style.minWidth = (d.rows.length + 1) * 11 + 'vmin';
+    head.appendChild(make('th', 'num', ''));
+    d.rows.forEach(function (r, i) {
+      var th = make('th', i === d.cur ? 'on2' : '', r.name); th.appendChild(make('div', '', r.score));
+      if (i === d.cur) on = th;
+      head.appendChild(th);
+    });
+    table.appendChild(head);
+    TARGETS.forEach(function (t, k) {
+      var tr = make('tr'); tr.appendChild(make('td', 'num', t));
+      d.rows.forEach(function (r, i) {
+        var m = r.marks[k];
+        tr.appendChild(make('td', m >= 3 ? 'full' : i === d.cur ? 'on2' : '', MARKS[m]));
+      });
+      table.appendChild(tr);
+    });
+    box.appendChild(table);
+    if (on) box.scrollLeft = on.offsetLeft - box.clientWidth / 2;
+  }
+
+  $('quit').onclick = function () { close('Tape le code à 6 chiffres affiché sur le téléphone.'); };
+  window.addEventListener('resize', function () { if (data) draw(data); });
+  // Empêche la mise en veille quand le navigateur le permet
+  function awake() { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').catch(function () {}); }
+  document.addEventListener('visibilitychange', awake); awake();
+
+  drawDigits();
+  var start = /^#(\d{6})$/.exec(location.hash) || /^(\d{6})$/.exec(saved() || '');
+  if (start) open(start[1]);
+})();
+</script>
+</body>
+</html>
